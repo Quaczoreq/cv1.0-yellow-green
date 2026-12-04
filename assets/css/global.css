@@ -5,6 +5,8 @@
   --accent: #1f281d;
   --border: rgba(23, 30, 20, 0.3);
   --container-width: 750px;
+  --background-image-opacity: 0.8;
+  --background-parallax-offset: 0px;
 }
 
 * { box-sizing: border-box; }
@@ -13,11 +15,24 @@ body { min-height: 100%; }
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  background: #7c9670;
+  background-color: #07150d;
   color: var(--text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -12vh 0;
+  background: url("../images/cloud-network-background.jpeg") center / cover no-repeat;
+  opacity: var(--background-image-opacity);
+  transform: translate3d(0, var(--background-parallax-offset), 0);
+  will-change: transform;
+  pointer-events: none;
 }
 
 .container {

@@ -55,6 +55,32 @@ document.addEventListener('click', (event) => {
   closeNestedAccordions();
 });
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let renderedScrollOffset = 0;
+let parallaxFrame;
+
+function animateParallax() {
+  const targetScrollOffset = prefersReducedMotion.matches ? 0 : -window.scrollY * 0.12;
+  renderedScrollOffset += (targetScrollOffset - renderedScrollOffset) * 0.08;
+
+  document.documentElement.style.setProperty(
+    '--background-parallax-offset',
+    `${renderedScrollOffset.toFixed(2)}px`
+  );
+
+  if (Math.abs(targetScrollOffset - renderedScrollOffset) > 0.1) {
+    parallaxFrame = requestAnimationFrame(animateParallax);
+  } else {
+    parallaxFrame = undefined;
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (!parallaxFrame) {
+    parallaxFrame = requestAnimationFrame(animateParallax);
+  }
+}, { passive: true });
+
 // EmailJS Configuration
 if (typeof emailjs !== 'undefined') {
   emailjs.init('m5iXLobcxC0hDlfLd');
